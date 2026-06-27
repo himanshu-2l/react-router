@@ -1297,10 +1297,12 @@ async function ensureBuiltCli() {
   if (!builtCliPromise) {
     builtCliPromise = Promise.resolve().then(() => {
       let pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+      let shell = process.platform === "win32";
       execFileSync(pnpm, ["run", "--filter", "create-react-router", "build"], {
         cwd: REPO_ROOT,
         env: { ...process.env, NO_COLOR: "1" },
         stdio: "pipe",
+        shell,
       });
       execFileSync(
         pnpm,
@@ -1309,6 +1311,7 @@ async function ensureBuiltCli() {
           cwd: REPO_ROOT,
           env: { ...process.env, NO_COLOR: "1" },
           stdio: "pipe",
+          shell,
         },
       );
       return BUILT_CLI;

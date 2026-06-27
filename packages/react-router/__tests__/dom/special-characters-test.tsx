@@ -120,6 +120,8 @@ let specialChars = [
   { char: "a%26b%25c", pathChar: "a%26b%25c", searchChar: "a%26b%25c", hashChar: "a%26b%25c", decodedChar: "a&b%c" },
 ];
 
+jest.setTimeout(60000);
+
 describe("special character tests", () => {
   // Mutable vars we'll use to capture the useLocation/useParams values during
   // the render pass.  this avoids stringifying them into the DOM and parsing

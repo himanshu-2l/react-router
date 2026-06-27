@@ -45,17 +45,21 @@ describe("isIgnoredByWatcher", () => {
     expect(isIgnoredByWatcher(filePath, { root, appDirectory })).toBe(true);
   });
 
-  it("ignores Unix socket files at the root level", async () => {
-    let socketPath = path.join(root, "overmind.sock");
-    let server = net.createServer();
+  let isWindows = process.platform === "win32";
+  (isWindows ? it.skip : it)(
+    "ignores Unix socket files at the root level",
+    async () => {
+      let socketPath = path.join(root, "overmind.sock");
+      let server = net.createServer();
 
-    await new Promise<void>((resolve) => server.listen(socketPath, resolve));
-    try {
-      expect(isIgnoredByWatcher(socketPath, { root, appDirectory })).toBe(true);
-    } finally {
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-    }
-  });
+      await new Promise<void>((resolve) => server.listen(socketPath, resolve));
+      try {
+        expect(isIgnoredByWatcher(socketPath, { root, appDirectory })).toBe(true);
+      } finally {
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+      }
+    },
+  );
 
   it("ignores paths that cannot be stat'd", () => {
     let nonexistent = path.join(root, "ghost.sock");
