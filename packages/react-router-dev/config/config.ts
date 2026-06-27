@@ -1213,6 +1213,10 @@ export function isIgnoredByWatcher(
   path: string,
   { root, appDirectory }: { root: string; appDirectory: string },
 ): boolean {
+  path = Path.normalize(path);
+  root = Path.normalize(root);
+  appDirectory = Path.normalize(appDirectory);
+
   let dirname = Path.dirname(path);
 
   let ignoredByPath =
